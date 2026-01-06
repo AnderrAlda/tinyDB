@@ -26,7 +26,7 @@ typedef struct {
 
 
 InputBuffer* new_input_buffer() {
-	// malloc para reservar memoria en el HEAP y no en el STACK
+	// malloc para reservar memoria y crear la instancia en el HEAP y no en el STACK
 	InputBuffer* input_buffer = malloc(sizeof(InputBuffer));
 	// Inicializar a 0 ya que malloc pone valores basura
 	input_buffer->buffer = NULL;
@@ -50,6 +50,8 @@ void read_input(InputBuffer* input_buffer) {
 	}
     
     //Eliminar el salto de linea
+    //length: "hola\n" = 5, 5-1 los caracteres.
+    //buffer: "hola\n\0", quitar \n para comparar bien. "hola\0\0"
 	input_buffer->input_length = bytes_read - 1;
 	input_buffer->buffer[bytes_read - 1] = 0;
 }
@@ -70,7 +72,7 @@ int main(int argc, char*argv[]) {
             close_input_buffer(input_buffer);
             exit(EXIT_SUCCESS);
         } else {
-            printf("Unrecognized command'%s'.\n", input_buffer->buffer);
+            printf("Unrecognized command '%s'.\n", input_buffer->buffer);
         }
 
     }
